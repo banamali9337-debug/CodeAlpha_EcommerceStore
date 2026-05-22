@@ -1,29 +1,206 @@
-# saslprep
+# 🛒 CodeAlpha Ecommerce Store
 
-_Note: This is a fork of the original [`saslprep`](https://www.npmjs.com/package/saslprep) npm package
-and provides equivalent functionality._
+A backend-powered **E-commerce Store API** developed using **Node.js, Express.js, and MongoDB**.  
+This project demonstrates how an online store manages users, products, and orders through RESTful APIs.
 
-Stringprep Profile for User Names and Passwords, [rfc4013](https://tools.ietf.org/html/rfc4013)
+The application follows a **scalable backend architecture** commonly used in modern e-commerce platforms.
+ 
+---                         
+  
+# 🚀 Features
 
-### Usage
+### 🔐 User Authentication
+- Secure user registration and login
+- Password hashing using bcryptjs
+- Authentication using JWT tokens
 
-```js
-const saslprep = require('@mongodb-js/saslprep');
+### 🛍 Product Management
+- Create new products
+- View all products
+- Update product details
+- Delete products
 
-saslprep('password\u00AD'); // password
-saslprep('password\u0007'); // Error: prohibited character
-```
+### 📦 Order Management
+- Place orders
+- Store order details in MongoDB
+- Retrieve order history
 
-### API
+### 🌐 REST API Architecture
+- Modular backend structure
+- Scalable Express.js API
+- Clean separation of routes, models, and middleware
 
-##### `saslprep(input: String, opts: Options): String`
+---
 
-Normalize user name or password.
+# 🛠 Tech Stack
 
-##### `Options.allowUnassigned: bool`
+## Backend
+Node.js  
+Express.js  
 
-A special behavior for unassigned code points, see https://tools.ietf.org/html/rfc4013#section-2.5. Disabled by default.
+## Database
+MongoDB Atlas  
+Mongoose ODM  
 
-## License
+## Authentication
+JWT (JSON Web Token)  
+bcryptjs  
 
-MIT, 2017-2019 (c) Dmitriy Tsvettsikh
+## Tools
+Postman  
+Git & GitHub  
+
+--- 
+
+# 📂 Project Structure
+
+backend
+│
+├── models
+│   ├── User.js
+│   ├── Product.js
+│   └── Order.js
+│
+├── routes
+│   ├── userRoutes.js
+│   ├── productRoutes.js
+│   └── orderRoutes.js
+│
+├── config
+│   └── db.js
+│
+├── middleware
+│   └── authMiddleware.js
+│
+├── server.js
+├── package.json
+└── .env
+
+---
+
+# ⚙️ Installation & Setup
+
+### 1️⃣ Clone the repository
+
+git clone https://github.com/banamali9337-debug/CodeAlpha_EcommerceStore.git
+
+---
+
+### 2️⃣ Navigate to backend
+
+cd CodeAlpha_EcommerceStore/backend
+
+---
+
+### 3️⃣ Install dependencies
+
+npm install
+
+---
+
+### 4️⃣ Create environment variables
+
+Create a `.env` file
+
+MONGO_URI=your_mongodb_connection_string  
+PORT=5000  
+JWT_SECRET=secret123  
+
+---
+
+### 5️⃣ Start the server
+
+npx nodemon server.js
+
+Server will run on:
+
+http://localhost:5000
+
+---
+
+# 🔗 API Endpoints
+
+## User APIs
+
+POST /api/users/register → Register new user  
+POST /api/users/login → Login user  
+
+---
+
+## Product APIs
+
+POST /api/products → Add new product  
+GET /api/products → Get all products  
+PUT /api/products/:id → Update product  
+DELETE /api/products/:id → Delete product  
+
+---
+
+## Order APIs
+
+POST /api/orders → Place order  
+GET /api/orders → Get all orders  
+
+---
+
+# 🗄 Database Schema
+
+## Users
+
+name  
+email  
+password  
+
+---
+
+## Products
+
+name  
+price  
+description  
+category  
+
+---
+
+## Orders
+
+user  
+products  
+totalAmount  
+
+---
+
+# 📸 Example Workflow
+
+1️⃣ User registers an account  
+2️⃣ User logs into the system  
+3️⃣ Admin adds products  
+4️⃣ Users browse product list  
+5️⃣ User places an order  
+
+---
+
+# 📈 Future Improvements
+
+- Payment gateway integration
+- Shopping cart system
+- Product search and filtering
+- Admin dashboard
+- Frontend using React.js
+
+---
+
+# 👩‍💻 Author
+
+**Banamali Pradhan**
+
+Full Stack Developer | MERN Stack Enthusiast
+
+GitHub  
+https://github.com/banamali9337-debug
+
+---
+
+# 📜 License
+
+This project was developed for educational and internship purposes.
